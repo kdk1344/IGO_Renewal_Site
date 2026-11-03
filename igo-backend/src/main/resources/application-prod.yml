@@ -1,0 +1,9 @@
+#application-local.yml
+
+spring:
+  mail:
+    username: biz@igo.co.kr
+    password: tshqkkyruehqkukp
+app:
+  mail:
+    inquiry-receiver: ${INQUIRY_RECEIVER:biz@igo.co.kr}

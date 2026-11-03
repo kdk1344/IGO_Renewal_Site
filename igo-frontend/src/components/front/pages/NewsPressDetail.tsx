@@ -1,0 +1,60 @@
+import { redirect } from "next/navigation";
+import { publicBoardApi } from "@/lib/api/board";
+import { Card, PageHeader } from "@/components/ui/Card";
+import Button from "@/components/ui/Button";
+
+const BASE_PATH = "/news/press";
+
+export default async function NewsPressDetail({ id }: { id: number }) {
+  let detail;
+
+  try {
+    detail = await publicBoardApi.detail("PRESS", id);
+  } catch (error) {
+    // 2. 백엔드에서 게시글을 찾을 수 없거나 ApiError가 발생하면 404 페이지로 전환
+    redirect("/");
+  }
+
+  // const detail = getDummyDetail(id);
+
+  if (!detail) {
+    redirect("/");
+  }
+
+  return (
+
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-4">
+      {/* 서브 네비게이션 경로 */}
+      <PageHeader
+        title="보도자료 상세"
+      />
+      <Card className="p-6 text-sm">
+        <div className="">
+          <h3 className="text-xl font-bold text-slate-900">{detail.title}</h3>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-gray-50 p-4 rounded-xl text-xs text-gray-600 mb-6" >
+          <div>
+            <span> <strong>언론사 :</strong> {detail.publisher} </span>
+          </div>
+          <div>
+            <span> <strong>등록일시 :</strong> {detail.pressDate?.slice(0, 10)} </span>
+          </div>
+        </div>
+        <div className="border-b border-slate-200 pb-4">
+          <p className="whitespace-pre-wrap text-slate-700 leading-relaxed">{detail.content}</p>
+        </div>
+        <div className="pb-4">
+          <span>
+            <strong>원문 URL:</strong>{" "}
+            <a href={detail.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline hover:text-blue-800">
+              {detail.sourceUrl}
+            </a>
+          </span>
+        </div>
+      </Card>
+      <Button href={BASE_PATH} variant="brand"  className="inline-block text-xs text-slate-500 hover:text-slate-800">
+        목록
+      </Button>
+    </div>
+  )
+}
