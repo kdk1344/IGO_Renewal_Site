@@ -16,7 +16,7 @@ spring:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
     username: biz@igo.co.kr
-    password: tshqkkyruehqkukp
+    password: -
     properties:
       mail:
         smtp:
