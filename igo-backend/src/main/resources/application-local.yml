@@ -4,8 +4,8 @@ spring:
     # url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:local_renewal_site}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     # username: ${DB_USERNAME:root}
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:local_renewal_site}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:igo123}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     # driver-class-name: com.mysql.cj.jdbc.Driver
     driver-class-name: org.postgresql.Driver
   jpa:
